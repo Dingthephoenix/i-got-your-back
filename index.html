@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>丁丁&amp;小蜗 · I got your back</title>
+<link rel="stylesheet" href="ep2.css?v=15">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="camera">
+      <!-- 背景 -->
+      <div class="bg" id="bgA"></div>
+      <div class="bg" id="bgB"></div>
+
+      <!-- 角色立绘 -->
+      <img class="sprite left" id="spriteLeft" alt="">
+      <!-- 舒气时的淡淡像素白气 -->
+      <div id="breathPuff"></div>
+
+      <!-- 全屏剧情 CG（备用） -->
+      <div class="cg" id="cgA"></div>
+      <div class="cg" id="cgB"></div>
+
+      <!-- 柔暗遮罩（手机特写时突出屏幕） -->
+      <div id="dimmer"></div>
+    </div>
+
+    <!-- 像素风手机特写层（支持微信 / 相机取景框两种模式） -->
+    <div id="phoneWrap" class="hidden">
+      <div id="phoneFrame">
+        <div class="phone-notch"></div>
+
+        <!-- 微信聊天屏幕 -->
+        <div class="phone-screen" id="wxScreen">
+          <div class="wx-status">
+            <span class="wx-sig">
+              <i></i><i></i><i></i><i></i>
+              <span class="wx-5g">5G</span>
+            </span>
+            <span class="wx-bat"><i></i></span>
+          </div>
+          <div class="wx-header">
+            <span class="wx-back">&lt;</span>
+            <span class="wx-title">赵艺瑾 Summer 小蜗</span>
+            <span class="wx-more">···</span>
+          </div>
+          <div class="wx-chat" id="wxChat">
+            <!-- 片段一消息 -->
+            <div class="wx-time" id="wxTime1">刚刚</div>
+            <div class="wx-row other hidden" id="msgXw1">
+              <img class="wx-avatar" src="assets/ep2/avatar_xw.png" alt="小蜗">
+              <div class="wx-bubble other">我只是想了解清楚再谈开始</div>
+            </div>
+            <div class="wx-row me hidden" id="msgDd1">
+              <div class="wx-bubble me">嗯嗯</div>
+              <img class="wx-avatar" src="assets/ep2/avatar_dd.png" alt="小丁">
+            </div>
+
+            <!-- 片段二三条消息 -->
+            <div class="wx-time hidden" id="wxTime2">刚刚</div>
+            <div class="wx-row other hidden" id="msgXw2">
+              <img class="wx-avatar" src="assets/ep2/avatar_xw.png" alt="小蜗">
+              <div class="wx-bubble other">欠她的都还给她。</div>
+            </div>
+            <div class="wx-row other hidden" id="msgXw3">
+              <img class="wx-avatar" src="assets/ep2/avatar_xw.png" alt="小蜗">
+              <div class="wx-bubble other">就不相欠了，</div>
+            </div>
+            <div class="wx-row other hidden" id="msgXw4">
+              <img class="wx-avatar" src="assets/ep2/avatar_xw.png" alt="小蜗">
+              <div class="wx-bubble other">缘分尽了。</div>
+            </div>
+
+            <!-- 片段二丁丁温柔回复 + 街景照片 -->
+            <div class="wx-row me hidden" id="msgDd2">
+              <div class="wx-bubble me">希望你能释怀。</div>
+              <img class="wx-avatar" src="assets/ep2/avatar_dd.png" alt="小丁">
+            </div>
+            <div class="wx-row me hidden" id="msgDd3">
+              <div class="wx-bubble me">然后 仍对人性保持希望。</div>
+              <img class="wx-avatar" src="assets/ep2/avatar_dd.png" alt="小丁">
+            </div>
+            <div class="wx-row me hidden" id="msgDdPhoto">
+              <div class="wx-img-msg"><img src="assets/ep2/bg_scenic_street.jpg?v=2" alt="傍晚街景"></div>
+              <img class="wx-avatar" src="assets/ep2/avatar_dd.png" alt="小丁">
+            </div>
+            <div class="wx-row me hidden" id="msgDd3b">
+              <div class="wx-bubble me">刚刚出门 拍到这边街道挺好看的。</div>
+              <img class="wx-avatar" src="assets/ep2/avatar_dd.png" alt="小丁">
+            </div>
+            <div class="wx-row me hidden" id="msgDd3c">
+              <div class="wx-bubble me">想发给你</div>
+              <img class="wx-avatar" src="assets/ep2/avatar_dd.png" alt="小丁">
+            </div>
+
+            <!-- 片段四：小蜗回复的两条消息 + 丁丁欣慰暖心回复 -->
+            <div class="wx-row other hidden" id="msgXw5">
+              <img class="wx-avatar" src="assets/ep2/avatar_xw.png" alt="小蜗">
+              <div class="wx-bubble other">哇。</div>
+            </div>
+            <div class="wx-row other hidden" id="msgXw6">
+              <img class="wx-avatar" src="assets/ep2/avatar_xw.png" alt="小蜗">
+              <div class="wx-bubble other">我要哇的一声哭出来了</div>
+            </div>
+            <div class="wx-row me hidden" id="msgDd4">
+              <div class="wx-bubble me">我想让你知道 我会陪着你 如果你想要诉说的话</div>
+              <img class="wx-avatar" src="assets/ep2/avatar_dd.png" alt="小丁">
+            </div>
+          </div>
+          <div class="wx-bar">
+            <div class="wx-input" id="wxInput"><span id="wxInputText"></span><span class="wx-cursor" id="wxCursor"></span></div>
+            <div class="wx-send" id="wxSend">发送</div>
+          </div>
+        </div>
+
+        <!-- 相机拍照屏幕（片段二） -->
+        <div class="phone-screen cam-screen hidden" id="camScreen">
+          <div class="cam-top">
+            <span>HDR</span>
+            <span class="cam-tag">照片</span>
+            <span>4:3</span>
+          </div>
+          <div class="cam-finder">
+            <div class="cam-photo"></div>
+            <div class="cam-corners"></div>
+            <div class="cam-focus" id="camFocus"></div>
+            <div class="cam-flash" id="camFlash"></div>
+          </div>
+          <div class="cam-bottom">
+            <div class="cam-thumb" id="camThumb"></div>
+            <div class="cam-shutter" id="camShutter"><i></i></div>
+            <div class="cam-flip">↺</div>
+          </div>
+        </div>
+
+        <div class="phone-home"></div>
+      </div>
+    </div>
+
+    <!-- 电脑端像素微信特写（片段三：小蜗视角） -->
+    <div id="pcWxWrap" class="hidden">
+      <div id="pcWxFrame">
+        <div class="pc-bar">
+          <div class="pc-dots"><i></i><i></i><i></i></div>
+          <div class="pc-title">微信 · 丁丁</div>
+          <div class="pc-spacer"></div>
+        </div>
+        <div class="pc-body">
+          <div class="wx-chat pc-chat" id="pcWxChat">
+            <!-- 丁丁发来的街景图 + 两句话（小蜗视角在左侧白色气泡） -->
+            <div class="wx-row other hidden" id="pcMsgDdPhoto">
+              <img class="wx-avatar" src="assets/ep2/avatar_dd.png" alt="丁丁">
+              <div class="wx-img-msg left"><img src="assets/ep2/bg_scenic_street.jpg?v=2" alt="傍晚街景"></div>
+            </div>
+            <div class="wx-row other hidden" id="pcMsgDd1">
+              <img class="wx-avatar" src="assets/ep2/avatar_dd.png" alt="丁丁">
+              <div class="wx-bubble other">刚刚出门 拍到这边街道挺好看的。</div>
+            </div>
+            <div class="wx-row other hidden" id="pcMsgDd2">
+              <img class="wx-avatar" src="assets/ep2/avatar_dd.png" alt="丁丁">
+              <div class="wx-bubble other">想发给你</div>
+            </div>
+
+            <!-- 小蜗眼眶泛泪回复的两条消息（小蜗视角在右侧绿色气泡） -->
+            <div class="wx-row me hidden" id="pcMsgXw1">
+              <div class="wx-bubble me">哇。</div>
+              <img class="wx-avatar" src="assets/ep2/avatar_xw.png" alt="小蜗">
+            </div>
+            <div class="wx-row me hidden" id="pcMsgXw2">
+              <div class="wx-bubble me">我要哇的一声哭出来了</div>
+              <img class="wx-avatar" src="assets/ep2/avatar_xw.png" alt="小蜗">
+            </div>
+          </div>
+          <div class="wx-bar">
+            <div class="wx-input" id="pcWxInput"><span id="pcWxInputText"></span><span class="wx-cursor" id="pcWxCursor"></span></div>
+            <div class="wx-send" id="pcWxSend">发送</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 信纸独白层（片段四结尾：空白信纸 + 实时书写钢笔） -->
+    <div id="letterWrap" class="hidden">
+      <div id="letterSalBox">
+        <span id="letterSalText"></span><span id="letterSalAnchor">&#8203;</span>
+      </div>
+      <div id="letterBox">
+        <span id="letterText"></span><span id="letterPenAnchor">&#8203;</span>
+      </div>
+      <div id="letterHeart" aria-hidden="true">♥</div>
+      <div id="letterPen" class="resting">
+        <img id="letterPenImg" src="assets/ep2/letter_pen.png" alt="钢笔">
+      </div>
+    </div>
+
+    <!-- 对话框 -->
+    <div id="textbox" class="hidden">
+      <div id="nametag"></div>
+      <div id="text"></div>
+      <div id="nextArrow">▼</div>
+    </div>
+
+    <div id="tapHint">▼ 点击继续</div>
+
+    <!-- 黑场与全局快门闪白 -->
+    <div id="flash"></div>
+    <div id="fade"></div>
+
+    <!-- 顶部声音按钮 -->
+    <div id="hud" class="hidden">
+      <button id="btnMute" class="hud-btn" title="声音">♪ 声音：开</button>
+    </div>
+
+    <!-- 标题页 -->
+    <div id="title">
+      <div id="titleInner">
+        <div class="title-sub">丁丁 &amp; 小蜗 · 我们的故事</div>
+        <h1 class="title-main">I got your back</h1>
+        <div class="title-btns">
+          <button id="btnStart" class="pixel-btn" disabled>加载中…</button>
+        </div>
+        <div class="title-tip">点击屏幕 / 按空格键 推进剧情 · 建议打开声音</div>
+      </div>
+    </div>
+
+    <!-- 结尾 -->
+    <div id="ending" class="hidden">
+      <div class="end-head">
+        <div class="end-text">I got your back</div>
+        <div class="end-sub">— 丁丁 &amp; 小蜗 —</div>
+      </div>
+      <div class="end-btns">
+        <button id="btnReplay" class="pixel-btn">再看一遍</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 手机竖屏提示 -->
+<div id="rotate">
+  <div class="rotate-box">
+    <div class="rotate-phone"></div>
+    <p>把手机横过来，体验更好哦</p>
+    <button id="btnRotateOk" class="pixel-btn small">我知道啦</button>
+  </div>
+</div>
+
+<script src="ep2_audio.js?v=8"></script>
+<script src="ep2.js?v=52"></script>
+</body>
+</html>
